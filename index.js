@@ -19,6 +19,7 @@ app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
 });
 
+// generate text
 app.post("/generate-text", async (req, res) => {
   const { prompt } = req.body;
 
@@ -32,6 +33,7 @@ app.post("/generate-text", async (req, res) => {
   }
 });
 
+// generate image
 const imageToGenerativePart = (imagePath) => {
   const mimeType = "image/jpg"; // Ubah sesuai tipe file jika perlu
   const imageBuffer = fs.readFileSync(imagePath);
@@ -58,6 +60,7 @@ app.post("/generate-from-image", upload.single("image"), async (req, res) => {
   }
 });
 
+// generate from document
 app.post(
   "/generate-from-document",
   upload.single("document"),
@@ -84,6 +87,7 @@ app.post(
   }
 );
 
+// generate from audio
 app.post("/generate-from-audio", upload.single("audio"), async (req, res) => {
   const audioBuffer = fs.readFileSync(req.file.path);
   const base64DAudio = audioBuffer.toString("base64");
